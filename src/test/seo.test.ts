@@ -1,10 +1,14 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import { SITE } from "@/lib/content";
+import { SITE, heroCopy } from "@/lib/content";
 import { guides } from "@/lib/guides";
 import { INDEXNOW_KEY, indexNowKeyLocation, indexNowPayload } from "@/lib/indexnow";
 import { absoluteUrl, iconLinks, isFoodChrome, publicPaths, siteGraphLd, sitemapXml } from "@/lib/seo";
+import { title as homeTitle, description as homeDescription } from "@/routes/index";
+import { title as pricingTitle } from "@/routes/pricing";
+import { title as solutionsTitle, description as solutionsDescription } from "@/routes/solutions";
+import { title as storyTitle, description as storyDescription } from "@/routes/story";
 
 const publicDir = resolve(process.cwd(), "public");
 
@@ -83,6 +87,11 @@ describe("discovery files", () => {
     for (const file of files) {
       expect(existsSync(resolve(publicDir, file)), file).toBe(true);
     }
+    expect(existsSync(resolve(publicDir, "heroimage.png"))).toBe(false);
+    const root = readFileSync(resolve(process.cwd(), "src/routes/__root.tsx"), "utf8");
+    expect(root).toContain('rel: "preconnect"');
+    expect(root).toContain("display=swap");
+    expect(root).not.toContain("100..125,400;100..125,700;100..125,800;100..125,900");
     const hrefs = iconLinks().map((link) => link.href);
     expect(hrefs.some((href) => href.startsWith("/favicon.ico"))).toBe(true);
     expect(hrefs.some((href) => href.startsWith("/favicon.svg"))).toBe(true);
@@ -95,6 +104,35 @@ describe("discovery files", () => {
     const manifest = JSON.parse(readFileSync(resolve(publicDir, "site.webmanifest"), "utf8")) as { short_name: string; icons: { src: string }[] };
     expect(manifest.short_name).toBe("nd");
     expect(manifest.icons.map((icon) => icon.src)).toContain("/icon-512.png");
+  });
+});
+
+describe("search snippet length", () => {
+  it("keeps key titles around 50–60 characters and descriptions around 140–160", () => {
+    const pubCost = guides.find((guide) => guide.slug === "pub-website-cost-uk");
+    expect(pubCost).toBeDefined();
+
+    const titles = [homeTitle, pricingTitle, solutionsTitle, storyTitle, pubCost!.title];
+    const descriptions = [homeDescription, solutionsDescription, storyDescription, pubCost!.description];
+
+    for (const title of titles) {
+      expect(title.length, title).toBeGreaterThanOrEqual(45);
+      expect(title.length, title).toBeLessThanOrEqual(60);
+    }
+    for (const description of descriptions) {
+      expect(description.length, description).toBeGreaterThanOrEqual(140);
+      expect(description.length, description).toBeLessThanOrEqual(160);
+    }
+  });
+});
+
+describe("homepage opening", () => {
+  it("says what the business does and links to pub websites from the homepage body", () => {
+    expect(heroCopy.offer).toBe("Custom business systems and pub websites for UK small businesses.");
+    expect(heroCopy.offer).toContain(heroCopy.offerLink);
+    const home = readFileSync(resolve(process.cwd(), "src/routes/index.tsx"), "utf8");
+    expect(home).toContain('to="/pubs-restaurants"');
+    expect(home).toContain("opening-offer");
   });
 });
 
