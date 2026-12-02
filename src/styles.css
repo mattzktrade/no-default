@@ -213,6 +213,10 @@
 @utility rise {
   animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
+/* Rise starts at opacity 0 with fill-mode both, which delays LCP on above-the-fold headings. */
+h1.rise {
+  animation: none;
+}
 @utility marquee {
   animation: marquee 32s linear infinite;
 }
@@ -299,9 +303,11 @@
 .opening-ready .opening-copy > :nth-child(3) { animation-delay: .16s; }
 .opening-ready .opening-copy > :nth-child(4) { animation-delay: .24s; }
 .opening-ready .opening-copy > :nth-child(5) { animation-delay: .32s; }
+.opening-ready .opening-copy > :nth-child(6) { animation-delay: .4s; }
 .opening-waiting .opening-copy { pointer-events: none; }
 .opening-title { margin: 22px 0 0; font-size: 80px; line-height: 1; letter-spacing: 0; }
 .opening-title .ital { letter-spacing: 0; }
+.opening-offer { max-width: 46rem; margin: 18px auto 0; font-size: 18px; line-height: 1.45; }
 .opening-description { max-width: 640px; margin: 22px auto 0; font-size: 17px; line-height: 1.65; color: var(--muted-foreground); }
 .hero-experience { max-width: 1280px; margin: 28px auto 0; padding: 300px 20px 0; }
 .card-arena { position: absolute; top: -97px; bottom: 64px; left: max(20px, calc((100% - 1240px) / 2)); right: max(20px, calc((100% - 1240px) / 2)); overflow: hidden; isolation: isolate; border-bottom: 1px solid var(--ink); pointer-events: none; }
@@ -341,6 +347,7 @@
   .opening-drafting > span:nth-child(-n+2) { top: 10%; }
   .opening-copy > .label { font-size: 9px; letter-spacing: 0; }
   .opening-title { font-size: 42px; margin-top: 20px; }
+  .opening-offer { font-size: 15px; margin-top: 14px; max-width: 440px; }
   .opening-description { font-size: 14px; line-height: 1.6; max-width: 440px; margin-top: 18px; }
   .hero-experience { margin-top: 20px; padding: 305px 16px 0; }
   .card-arena { top: -81px; left: 16px; right: 16px; }
