@@ -3,9 +3,9 @@ import { CtaLink, Kicker, Note, Reveal } from "@/components/site";
 import { SITE } from "@/lib/content";
 import { breadcrumbLd, pageHead, storyArticleLd } from "@/lib/seo";
 
-const title = "Our story | How no default started inside a real business";
-const description =
-  "How one company's six-figure software headache became one system they own: a custom CRM, e-sign, trade portal, ticketing, Xero automation and more. Built by the person who worked there.";
+export const title = "Our story | How no default started inside a real business";
+export const description =
+  "How one company's six-figure software headache became one system they own: CRM, e-sign, trade portal, Xero and more. Built by the person who worked there.";
 
 export const Route = createFileRoute("/story")({
   head: () =>
@@ -51,7 +51,7 @@ function Story() {
     <main className="overflow-x-clip">
       <section className="grain mx-auto max-w-7xl px-5 pb-16 pt-10 md:pt-20">
         <Kicker className="rise">The story · by {SITE.founderFirst}, founder</Kicker>
-        <h1 className="rise mt-6 text-[3.6rem] leading-[0.9] md:text-[8rem]">
+        <h1 className="mt-6 text-[3.6rem] leading-[0.9] md:text-[8rem]">
           It started with <span className="ital text-signal">one</span> company.
         </h1>
         <p className="rise mt-6 max-w-2xl text-xl md:text-2xl">
