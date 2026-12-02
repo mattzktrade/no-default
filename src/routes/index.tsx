@@ -11,9 +11,9 @@ import { guidesFor } from "@/lib/guides";
 import { homeFaqLd, pageHead } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-const title = "no default | Custom business systems for UK SMEs, without the hire";
-const description =
-  "Too many tools, still doing it by hand? We replace messy SaaS stacks, spreadsheets and manual admin with one connected system you own. Your in-house tech team, without the hire.";
+export const title = "no default | Custom business systems for UK SMEs";
+export const description =
+  "Too many tools, still doing it by hand? We replace SaaS stacks and spreadsheets with one connected system you own. Your in-house tech team, without the hire.";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -59,6 +59,7 @@ function Home() {
   const [ticked, setTicked] = useState<number[]>([]);
   const [faq, setFaq] = useState<number | null>(0);
   const toggle = (i: number) => setTicked((t) => (t.includes(i) ? t.filter((x) => x !== i) : [...t, i]));
+  const [offerBefore, offerAfter] = heroCopy.offer.split(heroCopy.offerLink);
 
   return (
     <main className="overflow-x-clip">
@@ -71,6 +72,13 @@ function Home() {
             More tools<span className="text-signal">.</span><br />
             <span className="ital">Same old</span> <span className="hl">mess.</span>
           </h1>
+          <p className="opening-offer">
+            {offerBefore}
+            <Link to="/pubs-restaurants" className="font-semibold underline decoration-signal decoration-2 underline-offset-4">
+              {heroCopy.offerLink}
+            </Link>
+            {offerAfter}
+          </p>
           <p className="opening-description">{heroCopy.description}</p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-x-6 gap-y-4">
             <CtaLink to="/contact" size="lg" tone="acid">Book a free 30-min chat</CtaLink>

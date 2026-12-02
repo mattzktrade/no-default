@@ -33,6 +33,8 @@ export const heroCards = [
 
 export const heroCopy = {
   intro: "Custom business systems. Built around you.",
+  offer: "Custom business systems and pub websites for UK small businesses.",
+  offerLink: "pub websites",
   description: "Your business doesn't need another tool. It needs the right things, connected. We turn the subscriptions, spreadsheets and workarounds into one system you own — then stay on as your tech team.",
   mess: "Your tools. Your team's problem.",
   solution: "One login. Everything moving.",

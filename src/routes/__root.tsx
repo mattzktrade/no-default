@@ -15,6 +15,9 @@ import { Header, Footer } from "@/components/site";
 import { SITE } from "@/lib/content";
 import { brandImageMeta, iconLinks, jsonLdScript, siteGraphLd } from "@/lib/seo";
 
+const googleFonts =
+  "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,800..900&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Schibsted+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400&family=Nanum+Pen+Script&display=swap";
+
 function NotFoundComponent() {
   return (
     <div className="flex min-h-[70vh] items-center justify-center px-5">
@@ -63,10 +66,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       ...iconLinks(),
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400;100..125,700;100..125,800;100..125,900&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Nanum+Pen+Script&display=swap",
-      },
+      { rel: "preload", as: "style", href: googleFonts },
+      { rel: "stylesheet", href: googleFonts },
     ],
     scripts: [jsonLdScript(siteGraphLd())],
   }),

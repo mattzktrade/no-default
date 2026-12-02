@@ -27,7 +27,7 @@ export const guides: Guide[] = [
   {
     slug: "pub-website-cost-uk",
     funnel: "food",
-    title: `How much does a pub website cost in the UK? | ${foodTerms.price}/month | no default`,
+    title: "How much does a UK pub website cost? | no default",
     h1Lead: "What a pub website",
     h1Ital: "actually costs.",
     description: `UK pub and restaurant websites: agencies often quote thousands up front. Our hands-off plan is ${foodTerms.price} a month, no setup fee, no VAT, ownership after ${foodTerms.ownershipMonths} payments.`,

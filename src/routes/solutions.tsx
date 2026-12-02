@@ -5,9 +5,9 @@ import { pains, SITE } from "@/lib/content";
 import { breadcrumbLd, orgId, pageHead } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-const title = "What we fix | Custom CRM, portals, Xero automation & more";
-const description =
-  "Real problems, real fixes: one customer record instead of four, invoices that chase themselves via Xero, quotes signed in minutes, trade portals, live dashboards, and one login instead of nine subscriptions.";
+export const title = "What we fix | Custom CRM, portals, Xero automation & more";
+export const description =
+  "Real problems, real fixes: one customer record, invoices that chase themselves via Xero, quotes signed in minutes, and one login instead of nine tools.";
 
 export const Route = createFileRoute("/solutions")({
   head: () =>
@@ -40,7 +40,7 @@ function Solutions() {
     <main className="overflow-x-clip">
       <section className="grain mx-auto max-w-7xl px-5 pb-12 pt-10 md:pt-20">
         <Kicker className="rise">What we fix</Kicker>
-        <h1 className="rise mt-6 text-[3.4rem] leading-[0.9] md:text-[7rem]">
+        <h1 className="mt-6 text-[3.4rem] leading-[0.9] md:text-[7rem]">
           Real problems<span className="text-signal">.</span> <span className="ital">Fixes you can see.</span>
         </h1>
         <p className="rise mt-6 max-w-2xl text-xl text-muted-foreground">Every business is different, but the headaches are remarkably similar. Here's what they look like, and what they look like after.</p>
