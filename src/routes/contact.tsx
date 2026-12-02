@@ -69,7 +69,7 @@ function Contact() {
       <section className="grain mx-auto grid max-w-7xl gap-12 px-5 pb-24 pt-10 md:grid-cols-[1fr_1.1fr] md:pt-20">
         <div>
           <Kicker className="rise">Book a chat</Kicker>
-          <h1 className="rise mt-6 text-[3.4rem] leading-[0.9] md:text-[6.5rem]">Tell us what's <span className="ital text-signal">driving you mad.</span></h1>
+          <h1 className="mt-6 text-[3.4rem] leading-[0.9] md:text-[6.5rem]">Tell us what's <span className="ital text-signal">driving you mad.</span></h1>
           <ul className="mt-8 space-y-3 text-lg">
             {["30 minutes, video or phone", "You talk, we mostly listen", "At least one time-saving idea, free", "Honest answer if you don't need us"].map((x) => (
               <li key={x} className="flex gap-3"><Check className="mt-1 h-5 w-5 shrink-0 text-signal" />{x}</li>

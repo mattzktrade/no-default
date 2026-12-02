@@ -61,7 +61,7 @@ function Chat() {
       <section className="grain mx-auto grid max-w-7xl gap-12 px-5 pb-24 pt-10 md:grid-cols-[1fr_1.1fr] md:pt-20">
         <div>
           <Kicker className="rise">{foodChat.kicker}</Kicker>
-          <h1 className="rise mt-6 text-[3.4rem] leading-[0.9] md:text-[6.5rem]">{foodChat.titleLead} <span className="ital text-signal">{foodChat.titleItal}</span></h1>
+          <h1 className="mt-6 text-[3.4rem] leading-[0.9] md:text-[6.5rem]">{foodChat.titleLead} <span className="ital text-signal">{foodChat.titleItal}</span></h1>
           <p className="rise mt-6 max-w-md text-lg leading-relaxed text-muted-foreground">{foodChat.description}</p>
           <ul className="mt-8 space-y-3 text-lg">
             {foodChat.points.map((x) => (
