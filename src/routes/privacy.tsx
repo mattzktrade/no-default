@@ -3,11 +3,14 @@ import { Kicker } from "@/components/site";
 import { privacy, SITE } from "@/lib/content";
 import { breadcrumbLd, pageHead } from "@/lib/seo";
 
+export const title = "Privacy | no default";
+export const description = `How ${SITE.legalName} uses the details you send through no-default.com.`;
+
 export const Route = createFileRoute("/privacy")({
   head: () =>
     pageHead({
-      title: "Privacy | no default",
-      description: `How ${SITE.legalName} uses the details you send through no-default.com.`,
+      title,
+      description,
       path: "/privacy",
       jsonLd: breadcrumbLd([
         { name: "Home", path: "/" },

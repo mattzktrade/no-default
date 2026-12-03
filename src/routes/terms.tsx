@@ -4,8 +4,8 @@ import { CtaLink, Kicker } from "@/components/site";
 import { foodAgreement, foodAgreementUpdated, foodTerms } from "@/lib/content";
 import { breadcrumbLd, pageHead } from "@/lib/seo";
 
-const title = "Website plan terms | no default";
-const description = `Plain-English terms for our pub & food website plan: ${foodTerms.price} a month, ${foodTerms.minimumMonths}-month minimum, who owns what, domain and email, updates and payment.`;
+export const title = "Website plan terms | no default";
+export const description = `Plain-English terms for our pub & food website plan: ${foodTerms.price} a month, ${foodTerms.minimumMonths}-month minimum, who owns what, domain and email, updates and payment.`;
 
 export const Route = createFileRoute("/terms")({
   head: () =>

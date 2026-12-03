@@ -4,8 +4,8 @@ import { PricingPlans } from "@/components/pricing-plans";
 import { breadcrumbLd, offerCatalogLd, pageHead } from "@/lib/seo";
 
 export const title = "Pricing | Audit, fixed builds and in-house tech team";
-const description =
-  "Clear, fair pricing for custom business systems: a £1,500 systems audit, fixed-scope builds from £8k per stage, and an ongoing in-house tech team from £2.5k a month.";
+export const description =
+  "Clear, fair pricing for custom business systems: a £1,500 systems audit, fixed-scope builds from £8k a stage, and an in-house tech team from £2.5k a month.";
 
 export const Route = createFileRoute("/pricing")({
   head: () =>
