@@ -9,8 +9,8 @@ import { guidesFor } from "@/lib/guides";
 import { absoluteUrl, breadcrumbLd, faqLd, orgId, pageHead } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-const title = `Pub & Restaurant Website Design UK | ${foodTerms.price}/month | no default`;
-const description = `Websites for UK pubs, cafés, restaurants and takeaways. Built, hosted and kept up to date for you: menus, hours and local SEO. ${foodTerms.price}/month, no setup fee.`;
+export const title = `Pub & Restaurant Website Design UK | ${foodTerms.price}/month | no default`;
+export const description = `Websites for UK pubs, cafés, restaurants and takeaways. Built, hosted and kept up to date for you: menus, hours and local SEO. ${foodTerms.price}/month, no setup fee.`;
 
 const offer = (plan: (typeof foodPlans)[number]) => ({
   "@type": "Offer",

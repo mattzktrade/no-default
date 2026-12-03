@@ -7,8 +7,8 @@ import { mailtoHref, sendEnquiry } from "@/lib/enquiry";
 import { breadcrumbLd, pageHead } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-const title = "Book a free 30-min chat | no default";
-const description = "Tell us what's driving you mad about your tools and processes. A relaxed 30-minute chat, no sales pitch, and at least one idea to save time.";
+export const title = "Book a free 30-min chat | no default";
+export const description = "Tell us what's driving you mad about your tools and processes. A relaxed 30-minute chat, no sales pitch, and at least one idea to save time.";
 
 export const Route = createFileRoute("/contact")({
   validateSearch: (search: Record<string, unknown>): { topic?: string } => {

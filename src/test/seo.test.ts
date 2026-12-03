@@ -2,13 +2,18 @@ import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { SITE, heroCopy } from "@/lib/content";
-import { guides } from "@/lib/guides";
+import { guideIndexCopy, guides } from "@/lib/guides";
 import { INDEXNOW_KEY, indexNowKeyLocation, indexNowPayload } from "@/lib/indexnow";
 import { absoluteUrl, iconLinks, isFoodChrome, publicPaths, siteGraphLd, sitemapXml } from "@/lib/seo";
+import { title as chatTitle, description as chatDescription } from "@/routes/chat";
+import { title as contactTitle, description as contactDescription } from "@/routes/contact";
 import { title as homeTitle, description as homeDescription } from "@/routes/index";
-import { title as pricingTitle } from "@/routes/pricing";
+import { title as pricingTitle, description as pricingDescription } from "@/routes/pricing";
+import { title as privacyTitle, description as privacyDescription } from "@/routes/privacy";
+import { title as pubsTitle, description as pubsDescription } from "@/routes/pubs-restaurants";
 import { title as solutionsTitle, description as solutionsDescription } from "@/routes/solutions";
 import { title as storyTitle, description as storyDescription } from "@/routes/story";
+import { title as termsTitle, description as termsDescription } from "@/routes/terms";
 
 const publicDir = resolve(process.cwd(), "public");
 
@@ -107,21 +112,64 @@ describe("discovery files", () => {
   });
 });
 
+const TITLE_MAX = 60;
+const DESCRIPTION_MAX = 155;
+
+const pageSnippets = [
+  { path: "/", title: homeTitle, description: homeDescription },
+  { path: "/solutions", title: solutionsTitle, description: solutionsDescription },
+  { path: "/story", title: storyTitle, description: storyDescription },
+  { path: "/pricing", title: pricingTitle, description: pricingDescription },
+  { path: "/pubs-restaurants", title: pubsTitle, description: pubsDescription },
+  { path: "/contact", title: contactTitle, description: contactDescription },
+  { path: "/chat", title: chatTitle, description: chatDescription },
+  { path: "/terms", title: termsTitle, description: termsDescription },
+  { path: "/privacy", title: privacyTitle, description: privacyDescription },
+  { path: "/guides", title: guideIndexCopy.title, description: guideIndexCopy.description },
+  ...guides.map((guide) => ({
+    path: `/guides/${guide.slug}`,
+    title: guide.title,
+    description: guide.description,
+  })),
+];
+
 describe("search snippet length", () => {
-  it("keeps key titles around 50–60 characters and descriptions around 140–160", () => {
+  it("covers every public sitemap path", () => {
+    expect(pageSnippets.map((page) => page.path).sort()).toEqual([...publicPaths()].sort());
+  });
+
+  it("keeps every public title at or under 60 characters and every description at or under 155", () => {
+    for (const { path, title, description } of pageSnippets) {
+      expect(title.length, `${path} title (${title.length}): ${title}`).toBeLessThanOrEqual(
+        TITLE_MAX,
+      );
+      expect(
+        description.length,
+        `${path} description (${description.length}): ${description}`,
+      ).toBeLessThanOrEqual(DESCRIPTION_MAX);
+    }
+  });
+
+  it("keeps key commercial titles around 50–60 characters and descriptions around 140–155", () => {
     const pubCost = guides.find((guide) => guide.slug === "pub-website-cost-uk");
     expect(pubCost).toBeDefined();
 
     const titles = [homeTitle, pricingTitle, solutionsTitle, storyTitle, pubCost!.title];
-    const descriptions = [homeDescription, solutionsDescription, storyDescription, pubCost!.description];
+    const descriptions = [
+      homeDescription,
+      pricingDescription,
+      solutionsDescription,
+      storyDescription,
+      pubCost!.description,
+    ];
 
     for (const title of titles) {
       expect(title.length, title).toBeGreaterThanOrEqual(45);
-      expect(title.length, title).toBeLessThanOrEqual(60);
+      expect(title.length, title).toBeLessThanOrEqual(TITLE_MAX);
     }
     for (const description of descriptions) {
       expect(description.length, description).toBeGreaterThanOrEqual(140);
-      expect(description.length, description).toBeLessThanOrEqual(160);
+      expect(description.length, description).toBeLessThanOrEqual(DESCRIPTION_MAX);
     }
   });
 });

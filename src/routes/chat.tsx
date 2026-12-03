@@ -7,8 +7,8 @@ import { mailtoHref, sendEnquiry } from "@/lib/enquiry";
 import { breadcrumbLd, pageHead } from "@/lib/seo";
 import { cn } from "@/lib/utils";
 
-const title = "Book a free chat | Pub & restaurant websites | no default";
-const description = foodChat.description;
+export const title = "Book a free chat | Pub & restaurant websites | no default";
+export const description = foodChat.description;
 
 export const Route = createFileRoute("/chat")({
   head: () =>

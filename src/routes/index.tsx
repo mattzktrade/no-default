@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 
 export const title = "no default | Custom business systems for UK SMEs";
 export const description =
-  "Too many tools, still doing it by hand? We replace SaaS stacks and spreadsheets with one connected system you own. Your in-house tech team, without the hire.";
+  "Too many tools, still doing it by hand? We replace SaaS and spreadsheets with one connected system you own. Your in-house tech team, without the hire.";
 
 export const Route = createFileRoute("/")({
   head: () =>
