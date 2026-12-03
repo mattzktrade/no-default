@@ -15,8 +15,9 @@ import { Header, Footer } from "@/components/site";
 import { SITE } from "@/lib/content";
 import { brandImageMeta, iconLinks, jsonLdScript, siteGraphLd } from "@/lib/seo";
 
-const googleFonts =
-  "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112..125,800..900&family=Newsreader:ital,opsz,wght@1,6..72,400&family=Schibsted+Grotesk:wght@400..700&family=JetBrains+Mono:wght@400&family=Nanum+Pen+Script&display=swap";
+function fontPreload(href: string) {
+  return { rel: "preload" as const, href, as: "font" as const, type: "font/woff2", crossOrigin: "anonymous" as const };
+}
 
 function NotFoundComponent() {
   return (
@@ -62,12 +63,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "twitter:card", content: "summary_large_image" },
     ],
     links: [
+      // Archivo + Newsreader are the /pricing H1 (LCP). Same-origin preload avoids the
+      // render-blocking Google Fonts CSS (Nanum Pen Script ships ~100 extra @font-face rules).
+      fontPreload("/fonts/archivo-latin.woff2"),
+      fontPreload("/fonts/newsreader-italic-latin.woff2"),
       { rel: "stylesheet", href: appCss },
       ...iconLinks(),
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "preload", as: "style", href: googleFonts },
-      { rel: "stylesheet", href: googleFonts },
     ],
     scripts: [jsonLdScript(siteGraphLd())],
   }),
