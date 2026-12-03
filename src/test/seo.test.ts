@@ -4,7 +4,14 @@ import { describe, expect, it } from "vitest";
 import { SITE, heroCopy } from "@/lib/content";
 import { guides } from "@/lib/guides";
 import { INDEXNOW_KEY, indexNowKeyLocation, indexNowPayload } from "@/lib/indexnow";
-import { absoluteUrl, iconLinks, isFoodChrome, publicPaths, siteGraphLd, sitemapXml } from "@/lib/seo";
+import {
+  absoluteUrl,
+  iconLinks,
+  isFoodChrome,
+  publicPaths,
+  siteGraphLd,
+  sitemapXml,
+} from "@/lib/seo";
 import { title as homeTitle, description as homeDescription } from "@/routes/index";
 import { title as pricingTitle } from "@/routes/pricing";
 import { title as solutionsTitle, description as solutionsDescription } from "@/routes/solutions";
@@ -101,7 +108,10 @@ describe("discovery files", () => {
     const svg = readFileSync(resolve(publicDir, "favicon.svg"), "utf8");
     expect(svg).toContain('aria-label="no default"');
     expect(svg).toContain("#1c1e22");
-    const manifest = JSON.parse(readFileSync(resolve(publicDir, "site.webmanifest"), "utf8")) as { short_name: string; icons: { src: string }[] };
+    const manifest = JSON.parse(readFileSync(resolve(publicDir, "site.webmanifest"), "utf8")) as {
+      short_name: string;
+      icons: { src: string }[];
+    };
     expect(manifest.short_name).toBe("nd");
     expect(manifest.icons.map((icon) => icon.src)).toContain("/icon-512.png");
   });
@@ -110,10 +120,25 @@ describe("discovery files", () => {
 describe("search snippet length", () => {
   it("keeps key titles around 50–60 characters and descriptions around 140–160", () => {
     const pubCost = guides.find((guide) => guide.slug === "pub-website-cost-uk");
+    const pubDiy = guides.find((guide) => guide.slug === "pub-website-vs-diy-builders");
     expect(pubCost).toBeDefined();
+    expect(pubDiy).toBeDefined();
 
-    const titles = [homeTitle, pricingTitle, solutionsTitle, storyTitle, pubCost!.title];
-    const descriptions = [homeDescription, solutionsDescription, storyDescription, pubCost!.description];
+    const titles = [
+      homeTitle,
+      pricingTitle,
+      solutionsTitle,
+      storyTitle,
+      pubCost!.title,
+      pubDiy!.title,
+    ];
+    const descriptions = [
+      homeDescription,
+      solutionsDescription,
+      storyDescription,
+      pubCost!.description,
+      pubDiy!.description,
+    ];
 
     for (const title of titles) {
       expect(title.length, title).toBeGreaterThanOrEqual(45);
@@ -128,7 +153,9 @@ describe("search snippet length", () => {
 
 describe("homepage opening", () => {
   it("says what the business does and links to pub websites from the homepage body", () => {
-    expect(heroCopy.offer).toBe("Custom business systems and pub websites for UK small businesses.");
+    expect(heroCopy.offer).toBe(
+      "Custom business systems and pub websites for UK small businesses.",
+    );
     expect(heroCopy.offer).toContain(heroCopy.offerLink);
     const home = readFileSync(resolve(process.cwd(), "src/routes/index.tsx"), "utf8");
     expect(home).toContain('to="/pubs-restaurants"');

@@ -1,11 +1,30 @@
-import { foodTerms, SITE } from "./content";
+import { foodFooter, foodTerms, SITE } from "./content";
 
 export type GuideFunnel = "food" | "b2b";
 
+export type GuideLink =
+  | { label: string; href: string }
+  | { label: string; to: "/chat" | "/terms" | "/pubs-restaurants"; hash?: string }
+  | { label: string; slug: string };
+
+export type GuideMark = string | GuideLink;
+export type GuideText = string | readonly GuideMark[];
+
+export type GuideFaq = { q: string; a: string };
+
+export type GuideTable = {
+  columns: readonly [string, string];
+  rows: readonly { label: string; cells: readonly [GuideText, GuideText] }[];
+};
+
 export type GuideSection = {
   heading: string;
-  paragraphs: string[];
-  bullets?: string[];
+  paragraphs: GuideText[];
+  bullets?: GuideText[];
+  after?: GuideText[];
+  table?: GuideTable;
+  // REMOVABLE: competitor names, pending Matt's confirmation
+  competitorNote?: GuideText;
 };
 
 export type Guide = {
@@ -17,11 +36,33 @@ export type Guide = {
   description: string;
   answer: string;
   datePublished: string;
+  dateModified?: string;
   cta: { to: "/contact" | "/chat"; label: string };
+  ctaDetail?: GuideText;
+  ctaAfter?: GuideText[];
+  faqs?: GuideFaq[];
   sections: GuideSection[];
 };
 
+export function guideTextToString(text: GuideText): string {
+  if (typeof text === "string") return text;
+  return text.map((part) => (typeof part === "string" ? part : part.label)).join("");
+}
+
 const published = "2026-11-26";
+
+// REMOVABLE: competitor names, pending Matt's confirmation.
+// Delete this constant and the `competitorNote` field on the
+// pub-website-vs-diy-builders guide. The page, schema and tests still work.
+export const diyBuilderCompetitorNote: GuideText = [
+  `A few UK firms also sell pub-specific website builders or managed plans, at published prices around the same monthly range as DIY software — and below or around our ${foodTerms.price} plan — for example `,
+  { label: "Town Member", href: "https://townmember.com/for/pubs" },
+  " (£49 a month, 14-day trial, optional table bookings at £29 a month), ",
+  { label: "My Place", href: "https://www.my-place.io/" },
+  " (£30 a month) and ",
+  { label: "Brambla", href: "https://www.brambla.co.uk/website-for-pubs/" },
+  " (from £30 a month, or a fixed build from £1,200). Those are different products, with different update models and ownership rules. The comparison that matters is still who does the work, what happens if you stop paying, and whether the domain is in your name.",
+];
 
 export const guides: Guide[] = [
   {
@@ -76,8 +117,10 @@ export const guides: Guide[] = [
     title: "What a pub website actually needs | no default",
     h1Lead: "What a pub website",
     h1Ital: "actually needs.",
-    description: "The pages and details UK diners look for before they visit: today’s menu, hours, phone, events, photos, and a Google listing that matches the site.",
-    answer: "A pub website has to answer the questions people ask before they leave the house: are you open, what is on the menu, can we book, and is it the kind of place we want. If those answers live only on Facebook, a lot of people never see them.",
+    description:
+      "The pages and details UK diners look for before they visit: today’s menu, hours, phone, events, photos, and a Google listing that matches the site.",
+    answer:
+      "A pub website has to answer the questions people ask before they leave the house: are you open, what is on the menu, can we book, and is it the kind of place we want. If those answers live only on Facebook, a lot of people never see them.",
     datePublished: published,
     cta: { to: "/chat", label: "Book a free chat" },
     sections: [
@@ -118,31 +161,215 @@ export const guides: Guide[] = [
     slug: "pub-website-vs-diy-builders",
     funnel: "food",
     title: "Pub website vs Wix or Squarespace | no default",
-    h1Lead: "DIY builders vs",
-    h1Ital: "someone who just does it.",
-    description: "Wix and Squarespace are cheap until you count the evenings. A hands-off pub website is for owners who would rather run the bar than a website builder.",
-    answer: "A DIY website builder is cheaper in software fees and more expensive in your time. If you like tinkering, use one. If you are already behind on the cellar and the rota, paying someone to build it and change the specials for you is usually the cheaper option.",
+    h1Lead: "Pub website vs",
+    h1Ital: "Wix or Squarespace",
+    description: `DIY builders are cheaper in software fees, dearer in your time. A hands-off UK pub website is ${foodTerms.price} a month, no setup fee, no VAT, yours after ${foodTerms.ownershipMonths} payments.`,
+    answer: `A Wix or Squarespace site is cheaper in software fees and dearer in your time. If you will keep the menu current, use one. If you would rather message a change and get back to the bar, our hands-off plan is ${foodTerms.price} a month, no setup fee, no VAT, and the site is yours after ${foodTerms.ownershipMonths} payments.`,
     datePublished: published,
+    dateModified: "2026-12-03",
     cta: { to: "/chat", label: "Book a free chat" },
+    ctaDetail: [
+      "If you would rather run the pub than a website builder, ",
+      { label: "book a free chat", to: "/chat" },
+      ". It is about 20 minutes, by video or phone, with Matt, not a call centre. You will come away knowing what we would build and what it costs, including an honest answer if it is not a fit. Or email ",
+      { label: SITE.email, href: `mailto:${SITE.email}` },
+      ".",
+    ],
+    ctaAfter: [`${foodFooter.lead} ${foodFooter.payoff}`, foodFooter.about],
+    faqs: [
+      {
+        q: "Is Wix or Squarespace cheaper than paying someone to run a pub website?",
+        a: `The software usually is. Wix and Squarespace plans for a UK site are typically in the tens of pounds a month, as set out above. Our hands-off plan is ${foodTerms.price} a month because the fee also covers the build and the updates. If you will do that work yourself, DIY is the cheaper cash cost. If you will not, the time and the stale menu are the real expense.`,
+      },
+      {
+        q: "Should a UK pub use Wix or Squarespace?",
+        a: "Yes, if someone will actually keep the site current and you are happy to work inside a template. Use Wix or Squarespace in that case. If you are already behind on the cellar and the rota, paying someone to build it and change the specials for you is usually the better option.",
+      },
+      {
+        q: "How much does a hands-off pub website cost with no default?",
+        a: `${foodTerms.price} a month, everything included, with no setup fee and no VAT to add. The price is fixed for the first ${foodTerms.priceLockMonths} months. The minimum term is ${foodTerms.minimumMonths} months, then it is month to month with ${foodTerms.noticeDays} days' notice.`,
+      },
+      {
+        q: "Who updates the menu and opening hours?",
+        a: "You send a message. We make the change, usually the same working day. Unlimited small changes — menus, prices, hours, specials, events, photos and wording — are included. You do not log into a website builder.",
+      },
+      {
+        q: "What happens if I cancel before 12 months?",
+        a: `Your domain, menus, photos and words stay yours. The website itself comes down unless you pay the months left to reach ${foodTerms.ownershipMonths}, in which case the site is yours to keep. After ${foodTerms.ownershipMonths} monthly payments it is yours anyway.`,
+      },
+      {
+        q: "How long does it take to go live?",
+        a: `Usually about ${foodTerms.launchWeeks} weeks once we have your menu, photos and access to your domain.`,
+      },
+      {
+        q: "Do I need any tech skills?",
+        a: "No. You do not log in or learn a builder. If you can send a text, you can keep the website up to date.",
+      },
+    ],
     sections: [
       {
-        heading: "Where DIY is honest",
+        heading: "When a DIY builder is the honest choice",
         paragraphs: [
-          "If you enjoy the builder, have spare evenings, and will actually keep the menu current, a Wix or Squarespace site can be enough. You keep control. You also keep the job of remembering SSL renewals, plugin updates, and why the Sunday hours widget broke after a theme change.",
+          "If you enjoy the builder, have spare evenings, and will actually keep the menu and hours current, a Wix or Squarespace site can be enough. You keep control. You also keep the job of remembering renewals, plugin or app updates, and why the Sunday hours widget broke after a theme change.",
+          [
+            "That is a fair trade if someone on the team likes doing it. A well-kept DIY site is better than a neglected one that somebody else built and then left behind. If you want the list of pages and details diners look for, that is in ",
+            { label: "what a pub website actually needs", slug: "what-a-pub-website-needs" },
+            ".",
+          ],
         ],
       },
       {
-        heading: "Where it quietly costs more",
+        heading: "Where it quietly costs more than the subscription",
         paragraphs: [
-          "The pattern I see is the same: a well-meaning nephew builds it, the menu PDF is uploaded once, then six months later nobody has the login. Or the owner has the login and spends Sunday night fighting a drag-and-drop layout instead of going home.",
-          `Our plan exists for that person. You message a change; we make it. ${foodTerms.price} a month, no setup fee, and after ${foodTerms.ownershipMonths} payments the site is yours so you are not renting a template forever.`,
+          "The software fee is the obvious number, and it is usually modest. The cost that does not show on the pricing page is your time: writing the pages, choosing photos, getting the menu readable on a phone, and then keeping hours, specials and events right every week.",
+          "The pattern I see is the same. A well-meaning nephew builds it, the menu PDF is uploaded once, then six months later nobody has the login. Or the owner has the login and spends Sunday night fighting a drag-and-drop layout instead of going home.",
+          "Our plan exists for that person. You message a change; we make it. There is no login for you to lose.",
         ],
+      },
+      {
+        heading: "What Wix and Squarespace actually cost",
+        paragraphs: [
+          "These are software subscriptions. They do not include someone building the site or updating the Sunday roast for you.",
+        ],
+        bullets: [
+          [
+            "Wix, as shown to UK visitors on ",
+            { label: "wix.com/plans", href: "https://www.wix.com/plans" },
+            " and recorded by UK write-ups in October and November 2026: Light £9 a month, Core £16, Business £25 and Business Elite £119, when you pay for a year up front. Wix says those displayed prices do not include tax, which is set by your billing address, and that the final price is shown at checkout. Light is a basic site plan; Core is the first plan those write-ups describe as including payments and scheduling. Sources: ",
+            {
+              label: "ContractorUK, checked 8 November 2026",
+              href: "https://www.contractoruk.com/websites/wix-pricing-uk/",
+            },
+            "; ",
+            {
+              label: "Believe Websites, 29 October 2026",
+              href: "https://believewebsites.com/en/blog/believe-websites-vs-wix",
+            },
+            "; ",
+            {
+              label: "Hire The Creatives, October 2026",
+              href: "https://hirethecreatives.com/wix-website-cost-uk/",
+            },
+            ".",
+          ],
+          [
+            "Squarespace UK pound prices in its published pricing file (last updated 5 October 2026): Basic £16 a month or £12 a month when billed annually (£144 a year); Core £24 or £17 billed annually (£204 a year); Plus £36 or £29 billed annually; Advanced £89 or £79 billed annually. Source: ",
+            {
+              label: "Squarespace pricing file",
+              href: "https://www.squarespace.com/assets/pricing.txt",
+            },
+            ", which points to ",
+            { label: "squarespace.com/pricing", href: "https://www.squarespace.com/pricing" },
+            ". Confirm the figure and any VAT at checkout before you budget, because tax treatment can change and some UK guides disagree about whether VAT is already in the listed price.",
+          ],
+        ],
+        after: [
+          "Prices change, and promotional discounts often apply only to the first term. Check the official pages before you compare.",
+        ],
+      },
+      {
+        heading: "DIY builders vs a hands-off pub website",
+        paragraphs: [],
+        table: {
+          columns: ["Wix or Squarespace (you build it)", "Hands-off pub website with no default"],
+          rows: [
+            {
+              label: "Software or plan fee",
+              cells: [
+                "Wix from £9 a month (Light) or £16 a month (Core), billed yearly, tax added at checkout (UK sources above, Oct–Nov 2026). Squarespace Basic from £16 a month, or £12 a month billed annually (official pricing file, 5 Oct 2026).",
+                [
+                  `${foodTerms.price} a month, no setup fee, no VAT to add. Source: `,
+                  { label: "Pub & restaurant websites", to: "/pubs-restaurants" },
+                  ".",
+                ],
+              ],
+            },
+            {
+              label: "Who builds it and keeps it current",
+              cells: [
+                "You, or whoever still has the login.",
+                "We design and build it, then update menus, prices, hours, specials and events when you message us, usually the same working day. Unlimited small changes are included.",
+              ],
+            },
+            {
+              label: "Time to go live",
+              cells: [
+                "However long you spend setting it up.",
+                `About ${foodTerms.launchWeeks} weeks once we have your menu, photos and access to your domain.`,
+              ],
+            },
+            {
+              label: "Minimum term",
+              cells: [
+                "A monthly or yearly subscription with the platform; Wix offers a 14-day money-back period on an initial Premium upgrade, according to its plans page.",
+                `${foodTerms.minimumMonths} months, then month to month, with ${foodTerms.noticeDays} days' notice. ${foodTerms.price} is fixed for the first ${foodTerms.priceLockMonths} months.`,
+              ],
+            },
+            {
+              label: "Domain",
+              cells: [
+                "Paid plans typically include a custom domain, often with a free first year on annual billing, then a separate renewal.",
+                "One standard .co.uk, .uk or .com domain is included and registered to you, plus email forwarding to the inbox you already use.",
+              ],
+            },
+            {
+              label: "If you leave",
+              cells: [
+                "The design usually stays on that platform, so moving often means starting the look of the site again. Your words and images should still be yours; check the platform's terms.",
+                [
+                  `Your domain, menus, photos and words are always yours. After ${foodTerms.ownershipMonths} monthly payments the website itself is yours to keep or move, free. Leave earlier and the site comes down, or you can buy it by paying the months left to reach ${foodTerms.ownershipMonths}. Details: `,
+                  { label: "plan terms", to: "/terms" },
+                  ".",
+                ],
+              ],
+            },
+            {
+              label: "Bookings",
+              cells: [
+                "You set up a form or connect a booking tool yourself.",
+                "A booking or enquiry form is included. Requests come straight to you. We do not take a commission per cover.",
+              ],
+            },
+            {
+              label: "Google Business Profile",
+              cells: [
+                "You set it up and keep it in step with the site.",
+                "We help set up or claim it and keep hours, photos and the menu link in step with the website. We cannot promise rankings.",
+              ],
+            },
+          ],
+        },
+        // REMOVABLE: competitor names, pending Matt's confirmation
+        competitorNote: diyBuilderCompetitorNote,
       },
       {
         heading: "Ownership and lock-in",
         paragraphs: [
-          "Builders lock design to their platform. If you leave, you often start again. We register the domain in your name, and after twelve monthly payments we hand over the site. Leave earlier and you can pay the remaining months to keep it, or walk away with your content and domain.",
-          "That is the comparison that matters, not whether a theme looks pretty on day one.",
+          "Builders lock design to their platform. If you leave, you often start the site again. That is the comparison that matters, not whether a theme looks pretty on day one.",
+          [
+            `We register the domain in your name. After ${foodTerms.ownershipMonths} monthly payments we hand over the site. Leave earlier and you can pay the remaining months to keep it, or walk away with your content and domain. The plain-English version is on the `,
+            { label: "plan terms", to: "/terms" },
+            ".",
+          ],
+        ],
+      },
+      {
+        heading: `What is, and is not, in the ${foodTerms.price} plan`,
+        paragraphs: [
+          [
+            `The monthly fee is the whole job for one place: design and build, hosting, security, backups, support, unlimited small menu, price and hours updates, local SEO basics, Google Business Profile help, a booking or enquiry form and a what's-on page. There is no setup fee and no VAT to add. Source: `,
+            { label: "the pub websites page", to: "/pubs-restaurants" },
+            " and ",
+            { label: "what a pub website actually costs", slug: "pub-website-cost-uk" },
+            ".",
+          ],
+          "Professional photography is not included. Phone photos are fine; we will tell you what to shoot. Premium domains and proper mailboxes (Microsoft 365 or Google Workspace, about £6 per person a month, passed on at cost) are extra. New pages, a redesign or new features are quoted first.",
+          "You still check allergen, menu and price details before they go live. Accuracy stays with you as the food business.",
+          [
+            "The Hare & Lantern on our ",
+            { label: "pub page", to: "/pubs-restaurants", hash: "example" },
+            " is a coded demo so you can click around a menu, events and a booking form. It is not a live venue we built.",
+          ],
         ],
       },
     ],
@@ -153,8 +380,10 @@ export const guides: Guide[] = [
     title: "Replace Salesforce without another subscription | no default",
     h1Lead: "Stop renting a CRM",
     h1Ital: "nobody opens.",
-    description: "How we replaced Salesforce, DocuSign and PandaDoc inside a real UK company with one system the business owns, instead of buying yet another seat licence.",
-    answer: "If your team has quietly gone back to spreadsheets, another CRM subscription will not fix it. I replaced Salesforce, DocuSign and PandaDoc inside the company I worked for with one system shaped around how that business already sold, then connected the rest.",
+    description:
+      "How we replaced Salesforce, DocuSign and PandaDoc inside a real UK company with one system the business owns, instead of buying yet another seat licence.",
+    answer:
+      "If your team has quietly gone back to spreadsheets, another CRM subscription will not fix it. I replaced Salesforce, DocuSign and PandaDoc inside the company I worked for with one system shaped around how that business already sold, then connected the rest.",
     datePublished: published,
     cta: { to: "/contact", label: "Book a free 30-min chat" },
     sections: [
@@ -192,8 +421,10 @@ export const guides: Guide[] = [
     title: "Xero connected to operations, without Zapier | no default",
     h1Lead: "Payments should update",
     h1Ital: "the deal itself.",
-    description: "Connect Xero to the rest of the business so paid invoices update the job, and overdue reminders go out in your voice, without a fragile chain of Zapier steps.",
-    answer: "Xero is often the one tool a UK business is right to keep. The mess starts when accounts live in Xero and everyone else lives in a spreadsheet, so Friday is spent asking who has paid. The fix is a two-way connection to the system that already holds the job, not another automation plugin.",
+    description:
+      "Connect Xero to the rest of the business so paid invoices update the job, and overdue reminders go out in your voice, without a fragile chain of Zapier steps.",
+    answer:
+      "Xero is often the one tool a UK business is right to keep. The mess starts when accounts live in Xero and everyone else lives in a spreadsheet, so Friday is spent asking who has paid. The fix is a two-way connection to the system that already holds the job, not another automation plugin.",
     datePublished: published,
     cta: { to: "/contact", label: "Book a free 30-min chat" },
     sections: [
@@ -224,8 +455,10 @@ export const guides: Guide[] = [
     title: "A trade portal instead of orders by email | no default",
     h1Lead: "Stop taking reorders",
     h1Ital: "by email.",
-    description: "Wholesale and trade customers already know what they want. A portal with their prices, their products and last time’s order beats another “same as last time” email.",
-    answer: "If your trade customers email “same as last time” and someone in the office re-keys it, you do not need a storefront. You need their prices, their products and their previous order on a page they can submit themselves.",
+    description:
+      "Wholesale and trade customers already know what they want. A portal with their prices, their products and last time’s order beats another “same as last time” email.",
+    answer:
+      "If your trade customers email “same as last time” and someone in the office re-keys it, you do not need a storefront. You need their prices, their products and their previous order on a page they can submit themselves.",
     datePublished: published,
     cta: { to: "/contact", label: "Book a free 30-min chat" },
     sections: [
