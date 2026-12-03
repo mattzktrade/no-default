@@ -128,9 +128,13 @@ describe("search snippet length", () => {
 
 describe("homepage opening", () => {
   it("says what the business does and links to pub websites from the homepage body", () => {
+    expect(heroCopy.intro).toBe("Custom business systems for UK SMEs");
     expect(heroCopy.offer).toBe("Custom business systems and pub websites for UK small businesses.");
     expect(heroCopy.offer).toContain(heroCopy.offerLink);
     const home = readFileSync(resolve(process.cwd(), "src/routes/index.tsx"), "utf8");
+    expect(home).toContain("{heroCopy.intro}");
+    expect(home).toContain("opening-position");
+    expect(home).toContain("More tools");
     expect(home).toContain('to="/pubs-restaurants"');
     expect(home).toContain("opening-offer");
   });

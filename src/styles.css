@@ -305,6 +305,7 @@ h1.rise {
 .opening-ready .opening-copy > :nth-child(5) { animation-delay: .32s; }
 .opening-ready .opening-copy > :nth-child(6) { animation-delay: .4s; }
 .opening-waiting .opening-copy { pointer-events: none; }
+.opening-position { margin: 0; font-size: 16px; font-weight: 600; line-height: 1.35; }
 .opening-title { margin: 22px 0 0; font-size: 80px; line-height: 1; letter-spacing: 0; }
 .opening-title .ital { letter-spacing: 0; }
 .opening-offer { max-width: 46rem; margin: 18px auto 0; font-size: 18px; line-height: 1.45; }
@@ -346,6 +347,7 @@ h1.rise {
   .opening-drafting { inset-inline: 16px; }
   .opening-drafting > span:nth-child(-n+2) { top: 10%; }
   .opening-copy > .label { font-size: 9px; letter-spacing: 0; }
+  .opening-position { font-size: 14px; }
   .opening-title { font-size: 42px; margin-top: 20px; }
   .opening-offer { font-size: 15px; margin-top: 14px; max-width: 440px; }
   .opening-description { font-size: 14px; line-height: 1.6; max-width: 440px; margin-top: 18px; }
