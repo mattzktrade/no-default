@@ -67,7 +67,7 @@ function Home() {
       <section className={`opening-section ${openingReady ? "opening-ready" : "opening-waiting"}`}>
         <div className="opening-drafting" aria-hidden="true"><span /><span /><span /><span /></div>
         <div className="opening-copy">
-          <Kicker className="justify-center">{heroCopy.intro}</Kicker>
+          <p className="opening-position">{heroCopy.intro}</p>
           <h1 className="opening-title">
             More tools<span className="text-signal">.</span><br />
             <span className="ital">Same old</span> <span className="hl">mess.</span>
