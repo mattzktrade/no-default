@@ -89,9 +89,13 @@ describe("discovery files", () => {
     }
     expect(existsSync(resolve(publicDir, "heroimage.png"))).toBe(false);
     const root = readFileSync(resolve(process.cwd(), "src/routes/__root.tsx"), "utf8");
-    expect(root).toContain('rel: "preconnect"');
-    expect(root).toContain("display=swap");
-    expect(root).not.toContain("100..125,400;100..125,700;100..125,800;100..125,900");
+    const css = readFileSync(resolve(process.cwd(), "src/styles.css"), "utf8");
+    expect(root).not.toContain("fonts.googleapis.com");
+    expect(root).toContain("/fonts/archivo-latin.woff2");
+    expect(root).toContain("/fonts/newsreader-italic-latin.woff2");
+    expect(css).toContain("font-display: swap");
+    expect(existsSync(resolve(publicDir, "fonts/archivo-latin.woff2"))).toBe(true);
+    expect(existsSync(resolve(publicDir, "fonts/newsreader-italic-latin.woff2"))).toBe(true);
     const hrefs = iconLinks().map((link) => link.href);
     expect(hrefs.some((href) => href.startsWith("/favicon.ico"))).toBe(true);
     expect(hrefs.some((href) => href.startsWith("/favicon.svg"))).toBe(true);
